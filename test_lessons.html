@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Lessons Display</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Test Lessons Display</h1>
+        <p>Kiểm tra xem các bài học có hiển thị đúng không:</p>
+        
+        <h2>Test Cases:</h2>
+        <button class="test-button" onclick="testLessonConfig()">Test Lesson Config</button>
+        <button class="test-button" onclick="testLessonDisplay()">Test Lesson Display</button>
+        <button class="test-button" onclick="testExercisePanel()">Test Exercise Panel</button>
+        
+        <div id="result" class="result" style="display: none;">
+            <h3>Kết quả:</h3>
+            <div id="result-content"></div>
+        </div>
+    </div>
+
+    <script>
+        // Copy các hàm cần thiết từ main.js
+        const LESSON_CONFIG = {
+            'lesson-1-1': {
+                language: 'python',
+                title: 'Làm quen với in ra',
+                instructions: [
+                    'In ra: Hello, World!',
+                    'In ra: Xin chao',
+                    'In ra: 1 + 2',
+                    'In ra: Python',
+                    'In ra: Kết thúc'
+                ],
+                toolbox: `<xml style="display:none">
+                    <category name="🔤 Văn bản" colour="%{BKY_TEXTS_HUE}">
+                        <block type="text"></block>
+                        <block type="text_print"></block>
+                    </category>
+                </xml>`
+            },
+            'lesson-1-2': {
+                language: 'javascript',
+                title: 'Số học cơ bản',
+                instructions: [
+                    'Tạo phép tính 5 + 3 và in ra kết quả',
+                    'Tạo phép tính 10 - 4 và in ra kết quả',
+                    'Tính 6 × 7 rồi in ra',
+                ],
+                toolbox: `<xml style="display:none">
+                    <category name="🔢 Số học" colour="%{BKY_MATH_HUE}">
+                        <block type="math_number"></block>
+                        <block type="math_arithmetic"></block>
+                    </category>
+                    <category name="🔤 Văn bản" colour="%{BKY_TEXTS_HUE}">
+                        <block type="text_print"></block>
+                    </category>
+                </xml>`
+            }
+        };
+
+        function getLessonConfig(lessonId) {
+            return LESSON_CONFIG[lessonId] || {
+                language: 'javascript',
+                title: 'Bài tập',
+                instructions: ['Hãy kéo thả các khối để hoàn thành yêu cầu.'],
+                toolbox: `<xml style="display:none">
+                    <category name="🔤 Văn bản" colour="%{BKY_TEXTS_HUE}">
+                        <block type="text"></block>
+                        <block type="text_print"></block>
+                    </category>
+                </xml>`
+            };
+        }
+
+        function showResult(content) {
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('result-content').innerHTML = content;
+        }
+
+        function testLessonConfig() {
+            let result = '<h4>✅ Test Lesson Config:</h4><ul>';
+            
+            // Test lesson-1-1
+            const lesson1 = getLessonConfig('lesson-1-1');
+            result += `<li><strong>lesson-1-1:</strong> ${lesson1.title} (${lesson1.language}) - ${lesson1.instructions.length} hướng dẫn</li>`;
+            
+            // Test lesson-1-2
+            const lesson2 = getLessonConfig('lesson-1-2');
+            result += `<li><strong>lesson-1-2:</strong> ${lesson2.title} (${lesson2.language}) - ${lesson2.instructions.length} hướng dẫn</li>`;
+            
+            // Test non-existent lesson
+            const lesson3 = getLessonConfig('lesson-999');
+            result += `<li><strong>lesson-999:</strong> ${lesson3.title} (${lesson3.language}) - ${lesson3.instructions.length} hướng dẫn (fallback)</li>`;
+            
+            result += '</ul>';
+            showResult(result);
+        }
+
+        function testLessonDisplay() {
+            let result = '<h4>✅ Test Lesson Display:</h4>';
+            
+            // Simulate lesson data
+            const lessons = [
+                {
+                    id: 'lesson-1-1',
+                    title: 'Làm quen với in ra',
+                    description: 'Học cách sử dụng khối "in" để hiển thị thông điệp ra màn hình',
+                    difficulty: 'easy',
+                    points: 10
+                },
+                {
+                    id: 'lesson-1-2',
+                    title: 'Số học cơ bản',
+                    description: 'Học cách sử dụng các phép toán cộng, trừ, nhân, chia',
+                    difficulty: 'easy',
+                    points: 15
+                }
+            ];
+            
+            result += '<div style="display: grid; gap: 15px; margin-top: 15px;">';
+            
+            lessons.forEach(lesson => {
+                const difficultyBadge = lesson.difficulty === 'easy' ? '🟢 Dễ' : 
+                                       lesson.difficulty === 'medium' ? '🟡 Trung bình' : '🔴 Khó';
+                
+                result += `
+                    <div style="background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 5px 15px rgba(0,0,0,.08); border-left: 5px solid #667eea;">
+                        <div>
+                            <h4 style="color: #333; margin-bottom: 10px; font-size: 1.2em;">${lesson.title}</h4>
+                            <p style="color: #666; margin-bottom: 10px;">${lesson.description}</p>
+                            <div style="display: flex; gap: 15px; margin-bottom: 10px; flex-wrap: wrap;">
+                                <span style="background: #e3f2fd; color: #1976d2; padding: 4px 8px; border-radius: 12px; font-size: 0.9em;">
+                                    ${difficultyBadge}
+                                </span>
+                                <span style="background: #f3e5f5; color: #7b1fa2; padding: 4px 8px; border-radius: 12px; font-size: 0.9em;">
+                                    🏆 ${lesson.points} điểm
+                                </span>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button style="background: linear-gradient(45deg,#4ecdc4,#44a08d); color: #fff; padding: 9px 16px; border: none; border-radius: 18px; font-weight: 700; cursor: pointer;">🎯 Bắt đầu học</button>
+                            <button style="background: linear-gradient(45deg,#4ecdc4,#44a08d); color: #fff; padding: 9px 16px; border: none; border-radius: 18px; font-weight: 700; cursor: pointer;">📝 Làm trắc nghiệm</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            result += '</div>';
+            showResult(result);
+        }
+
+        function testExercisePanel() {
+            let result = '<h4>✅ Test Exercise Panel:</h4>';
+            
+            const lessonId = 'lesson-1-1';
+            const cfg = getLessonConfig(lessonId);
+            
+            result += `
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #667eea;">
+                    <h4 style="color: #333; margin-bottom: 15px; font-size: 1.3em;">🧠 Bài tập (${cfg.language === 'python' ? 'Python' : 'JavaScript'}) - ${lessonId}</h4>
+                    <div style="font-size: 1.1em; font-weight: 600; color: #555; margin-bottom: 15px;">${cfg.title}</div>
+                    <div style="background: white; padding: 15px; border-radius: 8px; border: 1px solid #e0e0e0;">
+                        <h5 style="color: #333; margin-bottom: 10px;">📋 Hướng dẫn:</h5>
+                        <ol style="margin-left: 20px; margin-top: 10px; line-height: 1.6;">${cfg.instructions.map(q => `<li style="margin-bottom: 8px;">${q}</li>`).join('')}</ol>
+                    </div>
+                    <div style="text-align: right; margin-top: 15px;">
+                        <button style="background: #007bff; color: #fff; padding: 9px 16px; border: none; border-radius: 18px; font-weight: 700; cursor: pointer; margin-right: 10px;">👁️ Xem mã</button>
+                        <button style="background: #28a745; color: #fff; padding: 9px 16px; border: none; border-radius: 18px; font-weight: 700; cursor: pointer;">📤 Nộp bài</button>
+                    </div>
+                </div>
+            `;
+            
+            showResult(result);
+        }
+    </script>
+</body>
+</html>

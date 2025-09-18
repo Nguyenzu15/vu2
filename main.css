@@ -1,0 +1,220 @@
+/* Reset và Base Styles */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Comic Sans MS','Chalkboard SE','Arial',sans-serif;
+  background:linear-gradient(135deg,#cbccda 0%,#8fd3f4 100%);
+  min-height:100vh;color:#333;overflow-x:hidden
+}
+
+/* Container chính */
+.container{
+  max-width:1200px;margin:20px auto;padding:20px;
+  background:rgba(255,255,255,.95);border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,.1);backdrop-filter:blur(10px)
+}
+
+/* Header */
+.header{
+  text-align:center;margin-bottom:30px;padding:20px;
+  background:linear-gradient(45deg,#ff9a9e,#fecfef);
+  border-radius:15px;color:#fff;box-shadow:0 10px 20px rgba(0,0,0,.1)
+}
+.header h1{font-size:2.4em;margin-bottom:8px;text-shadow:2px 2px 4px rgba(0,0,0,.25)}
+.header p{opacity:.9}
+.header-actions{margin-top:10px;display:flex;gap:10px;justify-content:center}
+
+/* AppBar */
+.appbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 18px;background:linear-gradient(90deg,#667eea,#764ba2);
+  color:#fff;border-radius:12px;margin-bottom:16px;box-shadow:0 10px 20px rgba(0,0,0,.1)
+}
+.appbar .logo{font-size:1.3em;margin-right:8px}
+.appbar .app-title{font-weight:700;margin-right:10px}
+.appbar .role-badge,.appbar .class-badge,.appbar .points{
+  background:rgba(255,255,255,.15);padding:6px 10px;border-radius:999px;margin-left:8px
+}
+.appbar .appbar-right{display:flex;align-items:center;gap:10px}
+
+/* Tabs */
+.nav-tabs{display:flex;justify-content:center;margin-bottom:24px;gap:10px;flex-wrap:wrap}
+.tab-btn{
+  padding:12px 22px;border:none;border-radius:25px;
+  background:linear-gradient(45deg,#ff9a9e,#fecfef);color:#fff;
+  font-weight:700;cursor:pointer;transition:.25s;box-shadow:0 5px 15px rgba(0,0,0,.08)
+}
+.tab-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.tab-btn.active{background:linear-gradient(45deg,#667eea,#764ba2);transform:scale(1.04)}
+
+/* Buttons */
+.btn{padding:12px 22px;border:none;border-radius:25px;font-weight:700;cursor:pointer;transition:.25s;letter-spacing:.5px}
+.btn-primary{background:linear-gradient(45deg,#6a11cb,#2575fc);color:#fff}
+.btn-success{background:linear-gradient(45deg,#00c6ff,#0072ff);color:#fff}
+.btn-danger{background:linear-gradient(45deg,#ff6b6b,#ee5a52);color:#fff}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+
+/* Form sections */
+.form-section{
+  background:#fffff;padding:24px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.08);
+  margin-bottom:20px;position:relative;overflow:hidden
+}
+.form-section::before{content:'';position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(45deg,#ff6b6b,#4ecdc4,#45b7d1,#96ceb4)}
+.form-section h2{text-align:center;margin-bottom:16px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;margin-bottom:8px;font-weight:700;color:#555}
+.form-group input,.form-group select{
+  width:100%;padding:14px;border:3px solid #e0e0e0;border-radius:14px;background:#f8f9fa;
+  transition:.2s
+}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:#667eea;box-shadow:0 0 0 3px rgba(102,126,234,.12);background:#fff}
+.checkbox-group{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+
+/* Main UI layout */
+.main-ui{display:grid;grid-template-columns:300px 1fr;gap:26px;min-height:600px}
+.user-panel{
+  background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;
+  padding:22px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);height:fit-content
+}
+.user-panel h3{text-align:center;margin-bottom:16px}
+.user-info{background:rgba(255,255,255,.12);padding:18px;border-radius:14px;backdrop-filter:blur(8px)}
+.main-content{background:#fff;border-radius:18px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+
+/* Tab content */
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* Blockly area */
+.blockly-container{
+  background:#f8f9fa;border-radius:14px;padding:16px;margin-bottom:20px;border:3px solid #e9ecef
+}
+.blockly-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.blockly-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Chiều cao workspace responsive */
+#blocklyDiv{
+  width:100%;
+  height:560px;            /* desktop */
+  border-radius:10px;overflow:hidden
+}
+@media (max-width: 992px){#blocklyDiv{height:500px}}
+@media (max-width: 768px){#blocklyDiv{height:420px}}
+
+/* Tông màu toolbox/flyout của Blockly */
+.blocklyMainBackground{background:#ffffff !important}
+.blocklyToolboxDiv{
+  background:linear-gradient(135deg,#667eea,#764ba2) !important;
+  color:#fff !important;border-radius:8px !important
+}
+.blocklyFlyoutBackground{fill:#f3f4f6 !important;fill-opacity:1 !important}
+.blocklyFlyoutLabelText{fill:#6b7280 !important}
+
+/* Code/Run panels */
+.code-section{
+  background:#2d3748;color:#e2e8f0;padding:16px;border-radius:14px;margin-bottom:18px;
+  font-family:'Courier New',monospace
+}
+.code-section h4{color:#4ecdc4;margin-bottom:10px}
+#codeOutput,#runOutput{
+  background:#1a202c;padding:12px;border-radius:10px;min-height:100px
+}
+#runOutput{max-height:220px;overflow-y:auto}
+
+/* Lessons */
+.lesson-section{margin-top:12px}
+.class-title{
+  text-align:center;font-size:1.8em;margin:10px 0 16px;color:#333;
+  background:linear-gradient(45deg,#667eea,#764ba2);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent
+}
+.lesson-card{
+  background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;
+  box-shadow:0 5px 15px rgba(0,0,0,.08);border-left:5px solid #667eea;transition:.25s;
+  min-height: 120px; /* Đảm bảo chiều cao tối thiểu */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.lesson-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.lesson-card h4{
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 1.2em;
+  line-height: 1.4;
+}
+.lesson-card p{
+  color: #666;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+.lesson-card .lesson-actions{
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lesson-btn{
+  background:linear-gradient(45deg,#4ecdc4,#44a08d);color:#fff;padding:9px 16px;border:none;border-radius:18px;
+  font-weight:700;cursor:pointer;transition:.2s;text-decoration: none;display: inline-block;
+}
+.lesson-btn:hover{transform:scale(1.05);box-shadow:0 5px 14px rgba(0,0,0,.18);color: #fff;text-decoration: none;}
+.lesson-btn:active{transform:scale(0.98);}
+
+/* Teacher Dashboard (giữ như cũ, gọn lại) */
+.teacher-dashboard{padding:10px}
+.dashboard-header{text-align:center;margin-bottom:18px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:22px}
+.stat-card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 5px 15px rgba(0,0,0,.08);text-align:center;transition:.2s}
+.stat-card:hover{transform:translateY(-4px)}
+.stat-icon{font-size:2.6em;margin-bottom:10px}
+.stat-value{font-size:2.2em;font-weight:800;color:#667eea;margin-bottom:6px}
+.stat-label{color:#666}
+
+/* Students/Questions/Results (rút gọn giữ style) */
+.students-section,.questions-section{background:#fff;border-radius:14px;padding:20px;box-shadow:0 5px 15px rgba(0,0,0,.08)}
+.filter-section{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.filter-section select,.filter-section input{padding:10px 12px;border:2px solid #e0e0e0;border-radius:10px}
+.students-list,.questions-list,.results-list{display:grid;gap:14px}
+.student-card{background:#f8f9fa;border-radius:10px;padding:16px;border-left:4px solid #2196F3;transition:.2s}
+.student-card:hover{background:#e3f2fd;transform:translateX(4px)}
+.student-info{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.student-class{background:#2196F3;color:#fff;padding:4px 10px;border-radius:14px;font-size:.9em}
+.student-points{font-weight:700;color:#4CAF50}
+
+/* Messages */
+.message{padding:14px;border-radius:10px;margin-bottom:16px;font-weight:700}
+.message.success{background:linear-gradient(45deg,#4ecdc4,#44a08d);color:#fff}
+.message.error{background:linear-gradient(45deg,#ff6b6b,#ee5a52);color:#fff}
+
+/* Hidden */
+.hidden{display:none !important}
+
+/* Responsive */
+@media (max-width:768px){
+  .main-ui{grid-template-columns:1fr}
+  .container{margin:10px;padding:15px}
+  .nav-tabs{flex-direction:column}
+  .tab-btn{width:100%;max-width:300px}
+}
+
+/* Cute background decorations */
+.bg-decor .bubble{
+  position:fixed;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7),rgba(255,255,255,.2));
+  filter:blur(1px);animation:float 12s ease-in-out infinite;z-index:-1
+}
+.bg-decor .b1{top:8%;left:5%}
+.bg-decor .b2{top:70%;left:10%;width:160px;height:160px;animation-delay:1.5s}
+.bg-decor .b3{top:20%;right:8%;width:140px;height:140px;animation-delay:3s}
+.bg-decor .b4{bottom:10%;right:15%;width:100px;height:100px;animation-delay:4.5s}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-15px)}100%{transform:translateY(0)}}
+.cloud{position:fixed;font-size:48px;opacity:.3;z-index:-1}
+.cloud.c1{top:12%;left:40%;animation:drift 18s linear infinite}
+.cloud.c2{top:65%;left:70%;animation:drift 22s linear infinite reverse}
+.kite{position:fixed;bottom:8%;left:6%;font-size:40px;transform:rotate(-10deg);opacity:.8;z-index:-1}
+@keyframes drift{0%{transform:translateX(0)}100%{transform:translateX(60px)}}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#f1f1f1;border-radius:10px}
+::-webkit-scrollbar-thumb{background:linear-gradient(45deg,#667eea,#764ba2);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(45deg,#5a6fd8,#6a4190)}

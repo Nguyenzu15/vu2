@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎯 Học Lập Trình Kéo Thả Cho Trẻ</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="main.css" />
+
+  <!-- Blockly: nạp qua CDN (không ghim version để tránh 404); main.js có fallback local/jsDelivr -->
+  <script src="https://unpkg.com/blockly/blockly_compressed.js"></script>
+  <script src="https://unpkg.com/blockly/blocks_compressed.js"></script>
+  <script src="https://unpkg.com/blockly/javascript_compressed.js"></script>
+  <script src="https://unpkg.com/blockly/msg/js/vi.js"></script>
+</head>
+<body>
+  <!-- Decorative Background Elements -->
+  <div class="bg-decor">
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+    <div class="bubble b4"></div>
+    <div class="cloud c1">☁️</div>
+    <div class="cloud c2">☁️</div>
+    <div class="kite">🪁</div>
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>🎯 Học Lập Trình Kéo Thả Cho Trẻ</h1>
+      <p>Khám phá thế giới lập trình qua giao diện kéo thả thân thiện</p>
+      <div class="header-actions">
+        <button class="btn btn-success" onclick="showTab('registerSection')">Bắt đầu ngay 🚀</button>
+        <button class="btn btn-primary" onclick="showTab('loginSection')">Mình đã có tài khoản 💡</button>
+      </div>
+    </div>
+
+    <!-- App Bar (Dashboard) -->
+    <div id="appBar" class="appbar hidden">
+      <div class="appbar-left">
+        <span class="logo">🎯</span>
+        <span class="app-title">Bảng điều khiển</span>
+        <span class="role-badge" id="appRole"></span>
+        <span class="class-badge" id="appClass"></span>
+      </div>
+      <div class="appbar-right">
+        <span class="points" id="appPoints"></span>
+        <button class="btn btn-danger" onclick="logout()">🚪 Đăng xuất</button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs" id="authTabs">
+      <button class="tab-btn active" onclick="showTab('loginSection')">🔐 Đăng nhập</button>
+      <button class="tab-btn" onclick="showTab('registerSection')">📝 Đăng ký</button>
+    </div>
+
+    <!-- Login Section -->
+    <div id="loginSection" class="form-section">
+      <h2>🔐 Đăng nhập</h2>
+      <div class="form-group">
+        <label for="loginUsername">👤 Tên đăng nhập:</label>
+        <input type="text" id="loginUsername" placeholder="Nhập tên đăng nhập" />
+      </div>
+      <div class="form-group">
+        <label for="loginPassword">🔒 Mật khẩu:</label>
+        <input type="password" id="loginPassword" placeholder="Nhập mật khẩu" />
+      </div>
+      <div class="form-group">
+        <label for="loginRole">👥 Vai trò:</label>
+        <select id="loginRole">
+          <option value="student">👦 Học sinh</option>
+          <option value="teacher">👨‍🏫 Giáo viên</option>
+        </select>
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="showLoginPassword" onchange="togglePassword('loginPassword')" />
+        <label for="showLoginPassword">👁️ Hiện mật khẩu</label>
+      </div>
+      <button class="btn btn-primary" onclick="login()"> 🚀 Đăng nhập </button>
+    </div>
+
+    <!-- Register Section -->
+    <div id="registerSection" class="form-section hidden">
+      <h2>📝 Đăng ký</h2>
+      <div class="form-group">
+        <label for="regUsername">👤 Tên đăng nhập:</label>
+        <input type="text" id="regUsername" placeholder="Nhập tên đăng nhập" />
+      </div>
+      <div class="form-group">
+        <label for="regPassword">🔒 Mật khẩu:</label>
+        <input type="password" id="regPassword" placeholder="Nhập mật khẩu" />
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="showRegPassword" onchange="togglePassword('regPassword')" />
+        <label for="showRegPassword">👁️ Hiện mật khẩu</label>
+      </div>
+      <div class="form-group">
+        <label for="regRole">👥 Vai trò:</label>
+        <select id="regRole" onchange="toggleClassField()">
+          <option value="student">👦 Học sinh</option>
+          <option value="teacher">👨‍🏫 Giáo viên</option>
+        </select>
+      </div>
+      <div class="form-group" id="classField">
+        <label for="regClass">🏫 Lớp học:</label>
+        <select id="regClass"></select>
+      </div>
+      <div class="form-group">
+        <label for="regAvatar">🖼️ Link avatar (tùy chọn):</label>
+        <input type="text" id="regAvatar" placeholder="Nhập link ảnh đại diện" />
+      </div>
+      <button class="btn btn-success" onclick="register()">✅ Đăng ký</button>
+    </div>
+
+    <!-- Main UI (After Login) -->
+    <div id="mainSection" class="hidden">
+      <div class="main-ui">
+        <!-- User Panel -->
+        <div class="user-panel">
+          <h3>👤 Thông tin cá nhân</h3>
+          <div id="userInfo" class="user-info"></div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+          <!-- Tabs for different sections -->
+          <div class="nav-tabs" id="mainTabs"></div>
+
+          <!-- Programming Tab -->
+          <div id="programming" class="tab-content active">
+            <div id="exercisePanel" class="code-section hidden"></div>
+
+            <div class="blockly-container">
+              <div class="blockly-title">
+                <h3>🧩 Khu vực lập trình</h3>
+                <div class="blockly-actions">
+                  <button class="btn btn-primary" onclick="showCode()">👁️ Xem mã</button>
+                  <button class="btn btn-success" onclick="runCode()">▶️ Chạy code</button>
+                  <button class="btn btn-danger" onclick="clearRunOutput()">🗑️ Xóa kết quả</button>
+                </div>
+              </div>
+              <div id="blocklyDiv"></div>
+            </div>
+
+            <div class="code-section">
+              <h4>📝 Mã JavaScript:</h4>
+              <div id="codeOutput"></div>
+            </div>
+
+            <div class="code-section">
+              <h4>🎯 Kết quả chạy:</h4>
+              <div id="runOutput"></div>
+            </div>
+          </div>
+
+          <!-- Lessons Tab -->
+          <div id="lessons" class="tab-content">
+            <div class="lesson-section">
+              <div id="lessonSection"></div>
+            </div>
+          </div>
+
+          <!-- Projects Tab -->
+          <div id="projects" class="tab-content">
+            <h3>💾 Dự án của bạn</h3>
+            <div id="projectsSection">
+              <p>Chức năng quản lý dự án sẽ được phát triển trong phiên bản tiếp theo!</p>
+            </div>
+          </div>
+
+          <!-- Teacher Tabs -->
+          <div id="teacherDashboard" class="tab-content">
+            <div class="dashboard-section">
+              <h3>📊 Bảng điều khiển giáo viên</h3>
+              <div id="dashboardContent"></div>
+            </div>
+          </div>
+
+          <div id="studentsManagement" class="tab-content">
+            <div class="students-section">
+              <h3>👥 Quản lý học sinh</h3>
+              <div id="studentsContent"></div>
+            </div>
+          </div>
+
+          <div id="questionsManagement" class="tab-content">
+            <div class="questions-section">
+              <h3>❓ Quản lý câu hỏi</h3>
+              <div id="questionsContent"></div>
+            </div>
+          </div>
+
+          <div id="resultsAnalysis" class="tab-content">
+            <div class="results-section">
+              <h3>📈 Phân tích kết quả</h3>
+              <div id="resultsContent"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fallback Toolbox (sẽ bị thay bằng toolbox động trong main.js) -->
+  <xml id="toolbox" style="display:none">
+    <category name="🔤 Văn bản" colour="#5ba55b">
+      <block type="text"></block>
+      <block type="text_print"></block>
+    </category>
+    <category name="🔢 Số học" colour="#5c81a6">
+      <block type="math_number"></block>
+      <block type="math_arithmetic"></block>
+    </category>
+    <category name="🔄 Điều khiển" colour="#5ba55b">
+      <block type="controls_if"></block>
+      <block type="controls_repeat_ext">
+        <value name="TIMES">
+          <shadow type="math_number">
+            <field name="NUM">10</field>
+          </shadow>
+        </value>
+      </block>
+    </category>
+    <category name="📝 Biến" custom="VARIABLE"></category>
+  </xml>
+
+  <!-- App script -->
+  <script src="main.js"></script>
+</body>
+</html>
